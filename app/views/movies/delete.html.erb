@@ -1,0 +1,28 @@
+<div class="page-shell">
+  <div class="confirm-card">
+    <div class="confirm-header">
+      <div>
+        <span class="eyebrow">Delete movie</span>
+        <h1>Confirm removal</h1>
+        <p>This action will permanently remove the selected movie from your collection.</p>
+      </div>
+      <span class="movie-chip"><%= @movie.genre.humanize %></span>
+    </div>
+
+    <div class="detail-meta">
+      <div class="metric-card">
+        <strong>Title</strong>
+        <p><%= @movie.title %></p>
+      </div>
+      <div class="metric-card">
+        <strong>Director</strong>
+        <p><%= @movie.director %></p>
+      </div>
+    </div>
+
+    <div class="stack-actions">
+      <%= button_to "Yes, Delete", movie_path(@movie), method: :delete, class: "btn btn-danger" %>
+      <%= link_to "Cancel", movies_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<%= form_with(model: movie, local: true, html: { class: "stack-form" }) do |f| %>
+  <% if movie.errors.any? %>
+    <div class="error-box">
+      <h3><%= pluralize(movie.errors.count, "error") %> prevented saving:</h3>
+      <ul>
+        <% movie.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="movie-form-grid">
+    <div class="field-group field-span-2">
+      <%= f.label :title %>
+      <%= f.text_field :title, placeholder: "Enter movie title" %>
+    </div>
+
+    <div class="field-group field-span-2">
+      <%= f.label :director %>
+      <%= f.text_field :director, placeholder: "Enter director name" %>
+    </div>
+
+    <div class="field-group">
+      <%= f.label :release_year %>
+      <%= f.number_field :release_year, placeholder: "2024" %>
+    </div>
+
+    <div class="field-group">
+      <%= f.label :genre %>
+      <%= f.select :genre, Movie.genres.keys.map { |g| [g.humanize, g] } %>
+    </div>
+
+    <div class="field-group">
+      <%= f.label :rating %>
+      <%= f.select :rating, (0..10).step(0.5).map { |r| [r, r] } %>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <p class="form-helper">Keep details clean and consistent for a better library view.</p>
+    <div class="inline-actions">
+      <%= link_to "Back to Home", movies_path, class: "btn btn-secondary" %>
+      <%= f.submit class: "btn btn-success" %>
+    </div>
+  </div>
+<% end %>

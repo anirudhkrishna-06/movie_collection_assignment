@@ -1,0 +1,115 @@
+<div class="page-shell">
+  <section class="hero-panel">
+    <div>
+      <span class="eyebrow">Collection dashboard</span>
+      <h1>Organize the movies you love with a cleaner, calmer workspace.</h1>
+      <p>
+        Track your titles, directors, genres, release years, and ratings in one place.
+        Everything stays quick to scan and easy to update.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#movie-form" class="btn btn-primary">Add a movie</a>
+        <a href="#movie-list" class="btn btn-secondary">Browse collection</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="metric-card">
+        <strong><%= @movies.size %></strong>
+        <p>Movies currently saved in your collection.</p>
+      </div>
+      <div class="metric-card">
+        <strong><%= @movies.map(&:genre).compact.uniq.size %></strong>
+        <p>Genres represented across your current library.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <div id="flash-box">
+      <% if notice %>
+        <p class="flash notice"><%= notice %></p>
+      <% end %>
+
+      <% if alert %>
+        <p class="flash alert"><%= alert %></p>
+      <% end %>
+    </div>
+
+    <div class="top-bar">
+      <% if current_user %>
+        <p class="welcome-note">Signed in as <strong><%= current_user.name %></strong></p>
+      <% end %>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>Add a Movie</h2>
+        <p>Use the quick form below to grow your collection without leaving the page.</p>
+      </div>
+    </div>
+
+    <form id="movie-form" class="movie-form" onsubmit="addMovie(event)">
+      <div class="movie-form-grid">
+        <div class="field-group field-span-2">
+          <label for="movie_title">Title</label>
+          <input id="movie_title" type="text" name="movie[title]" placeholder="Enter movie title" required>
+        </div>
+
+        <div class="field-group field-span-2">
+          <label for="movie_director">Director</label>
+          <input id="movie_director" type="text" name="movie[director]" placeholder="Enter director name" required>
+        </div>
+
+        <div class="field-group">
+          <label for="movie_release_year">Year</label>
+          <input id="movie_release_year" type="number" name="movie[release_year]" placeholder="2024" required>
+        </div>
+
+        <div class="field-group">
+          <label for="movie_genre">Genre</label>
+          <select id="movie_genre" name="movie[genre]">
+            <% Movie.genres.keys.each do |g| %>
+              <option value="<%= g %>"><%= g.humanize %></option>
+            <% end %>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="movie_rating">Rating</label>
+          <select id="movie_rating" name="movie[rating]">
+            <% (0..10).step(0.5).each do |r| %>
+              <option value="<%= r %>"><%= r %></option>
+            <% end %>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <p class="form-helper">Quick add is enabled here, so new movies appear right away.</p>
+        <button type="submit" class="btn btn-primary">Save Movie</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <div>
+        <h2>Your Collection</h2>
+        <p>Browse, edit, and remove movies from your library.</p>
+      </div>
+    </div>
+
+    <div class="movie-grid" id="movie-list">
+      <% if @movies.any? %>
+        <%= render @movies %>
+      <% else %>
+        <div class="empty-state" id="empty-movie-state">
+          <h3>No movies yet</h3>
+          <p>Your collection is empty right now. Add your first movie above to get started.</p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</div>

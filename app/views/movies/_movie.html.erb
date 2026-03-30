@@ -1,0 +1,28 @@
+<div class="movie-card" id="movie-<%= movie.id %>">
+  <div class="movie-card-head">
+    <div>
+      <h3><%= movie.title %></h3>
+    </div>
+    <span class="movie-chip"><%= movie.genre.humanize %></span>
+  </div>
+
+  <div class="movie-meta">
+    <div class="meta-row">
+      <span class="meta-label">Director</span>
+      <span class="meta-value"><%= movie.director %></span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-label">Release year</span>
+      <span class="meta-value"><%= movie.release_year %></span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-label">Rating</span>
+      <span class="meta-value rating-badge">Rating <%= movie.rating %>/10</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button onclick="editMovie(<%= movie.id %>)" class="btn btn-warning">Edit</button>
+    <button onclick="deleteMovie(<%= movie.id %>)" class="btn btn-danger">Delete</button>
+  </div>
+</div>

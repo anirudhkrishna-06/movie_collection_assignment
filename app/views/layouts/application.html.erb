@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Movie Collection App" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Movie Collection App">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "movies", defer: true %>
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="navbar">
+          <div class="brand-mark">
+            <h2>MovieHub</h2>
+            <span>Your personal cinema shelf</span>
+          </div>
+
+          <% if current_user %>
+            <div class="nav-user">
+              <span><%= current_user.name %></span>
+              <%= button_to "Logout", logout_path, method: :delete, class: "btn btn-ghost" %>
+            </div>
+          <% end %>
+        </div>
+      </header>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>

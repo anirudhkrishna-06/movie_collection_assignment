@@ -1,0 +1,37 @@
+<div class="page-shell">
+  <div class="detail-card">
+    <div class="detail-header">
+      <div>
+        <span class="eyebrow">Movie details</span>
+        <h1><%= @movie.title %></h1>
+        <p>A closer look at this entry in your collection.</p>
+      </div>
+      <span class="movie-chip"><%= @movie.genre.humanize %></span>
+    </div>
+
+    <div class="detail-meta">
+      <div class="metric-card">
+        <strong>Director</strong>
+        <p><%= @movie.director %></p>
+      </div>
+      <div class="metric-card">
+        <strong>Release year</strong>
+        <p><%= @movie.release_year %></p>
+      </div>
+      <div class="metric-card">
+        <strong>Genre</strong>
+        <p><%= @movie.genre.humanize %></p>
+      </div>
+      <div class="metric-card">
+        <strong>Rating</strong>
+        <p><%= @movie.rating %> / 10</p>
+      </div>
+    </div>
+
+    <div class="stack-actions">
+      <%= link_to "Edit Movie", edit_movie_path(@movie), class: "btn btn-warning" %>
+      <%= link_to "Delete Movie", delete_movie_path(@movie), class: "btn btn-danger" %>
+      <%= link_to "Back to Home", movies_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="auth-shell">
+  <div class="auth-card">
+    <span class="eyebrow">Curate your favorite films</span>
+    <h1>Build a movie collection that feels organized and worth revisiting.</h1>
+    <p>
+      Keep your watchlist, ratings, and favorite directors in one clean place.
+      Sign in to start managing your collection.
+    </p>
+
+    <% if current_user %>
+      <div class="login-options">
+        <%= link_to "Open Movie Collection", movies_path, class: "btn btn-primary" %>
+        <%= button_to "Logout", logout_path, method: :delete, class: "btn btn-secondary" %>
+      </div>
+    <% else %>
+      <div class="login-options">
+        <a href="/auth/google_oauth2" class="oauth-link">Continue with Google</a>
+        <a href="/auth/github" class="oauth-link">Continue with GitHub</a>
+      </div>
+    <% end %>
+  </div>
+</div>
