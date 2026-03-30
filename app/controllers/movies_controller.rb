@@ -33,6 +33,7 @@ class MoviesController < ApplicationController
   # POST /movies
   def create
     @movie = Movie.new(movie_params)
+    enrich_movie_from_tmdb(@movie)
 
     respond_to do |format|
       if @movie.save
@@ -60,8 +61,11 @@ class MoviesController < ApplicationController
 
   # PATCH/PUT /movies/:id
   def update
+    @movie.assign_attributes(movie_params)
+    enrich_movie_from_tmdb(@movie) if @movie.will_save_change_to_title? || @movie.will_save_change_to_release_year?
+
     respond_to do |format|
-      if @movie.update(movie_params)
+      if @movie.save
         format.html do
           redirect_to root_path, notice: "Movie updated successfully!"
         end
@@ -118,5 +122,18 @@ class MoviesController < ApplicationController
   # Strong parameters
   def movie_params
     params.require(:movie).permit(:title, :director, :release_year, :genre, :rating)
+  end
+
+  def enrich_movie_from_tmdb(movie)
+    details = TmdbClient.new.fetch_movie_details(
+      title: movie.title,
+      release_year: movie.release_year
+    )
+
+    if details.present?
+      movie.assign_attributes(details)
+    else
+      movie.assign_attributes(tmdb_id: nil, poster_url: nil, cast_names: nil)
+    end
   end
 end

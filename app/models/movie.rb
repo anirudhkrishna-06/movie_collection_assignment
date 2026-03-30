@@ -21,6 +21,10 @@ class Movie < ApplicationRecord
   # Optional: Normalize data
   before_save :capitalize_fields
 
+  def cast_list
+    cast_names.to_s.split(",").map(&:strip).reject(&:blank?)
+  end
+
   private
 
   def capitalize_fields

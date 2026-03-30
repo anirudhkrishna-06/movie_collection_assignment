@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const movieList = document.getElementById("movie-list");
   const flashBox = document.getElementById("flash-box");
-  const token = document.querySelector('meta[name="csrf-token"]').content;
+  const token = document.querySelector('meta[name="csrf-token"]')?.content;
 
   function showFlash(message, type = "notice") {
     if (!flashBox) return;
@@ -20,29 +20,39 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderMovie(movie) {
     return `
       <div class="movie-card" id="movie-${movie.id}">
-        <div class="movie-card-head">
-          <div>
-            <h3>${movie.title}</h3>
+        <div class="movie-poster-wrap">
+          ${movie.poster_url ? `
+            <img src="${movie.poster_url}" alt="${movie.title} poster" class="movie-poster">
+          ` : `
+            <div class="movie-poster movie-poster-fallback">
+              <span>${movie.title}</span>
+            </div>
+          `}
+
+          <div class="movie-card-overlay">
+            <span class="movie-chip">${formatGenre(movie.genre)}</span>
+            <div class="movie-card-copy">
+              <h3>${movie.title}</h3>
+              <p>${movie.release_year} • ${movie.director}</p>
+            </div>
           </div>
-          <span class="movie-chip">${formatGenre(movie.genre)}</span>
         </div>
 
         <div class="movie-meta">
           <div class="meta-row">
-            <span class="meta-label">Director</span>
-            <span class="meta-value">${movie.director}</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">Release year</span>
-            <span class="meta-value">${movie.release_year}</span>
-          </div>
-          <div class="meta-row">
             <span class="meta-label">Rating</span>
             <span class="meta-value rating-badge">Rating ${movie.rating}/10</span>
           </div>
+          ${movie.cast_names ? `
+            <div class="meta-row meta-row-stack">
+              <span class="meta-label">Top cast</span>
+              <span class="meta-value cast-preview">${movie.cast_names}</span>
+            </div>
+          ` : ""}
         </div>
 
         <div class="actions">
+          <a href="/movies/${movie.id}" class="btn btn-secondary">Details</a>
           <button onclick="editMovie(${movie.id})" class="btn btn-warning">Edit</button>
           <button onclick="deleteMovie(${movie.id})" class="btn btn-danger">Delete</button>
         </div>

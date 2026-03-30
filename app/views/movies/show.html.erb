@@ -9,6 +9,12 @@
       <span class="movie-chip"><%= @movie.genre.humanize %></span>
     </div>
 
+    <% if @movie.poster_url.present? %>
+      <div class="detail-poster-wrap">
+        <img src="<%= @movie.poster_url %>" alt="<%= @movie.title %> poster" class="detail-poster">
+      </div>
+    <% end %>
+
     <div class="detail-meta">
       <div class="metric-card">
         <strong>Director</strong>
@@ -25,6 +31,10 @@
       <div class="metric-card">
         <strong>Rating</strong>
         <p><%= @movie.rating %> / 10</p>
+      </div>
+      <div class="metric-card">
+        <strong>Cast</strong>
+        <p><%= @movie.cast_names.presence || "Cast data not available" %></p>
       </div>
     </div>
 

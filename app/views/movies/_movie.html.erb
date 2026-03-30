@@ -1,27 +1,37 @@
 <div class="movie-card" id="movie-<%= movie.id %>">
-  <div class="movie-card-head">
-    <div>
-      <h3><%= movie.title %></h3>
+  <div class="movie-poster-wrap">
+    <% if movie.poster_url.present? %>
+      <img src="<%= movie.poster_url %>" alt="<%= movie.title %> poster" class="movie-poster">
+    <% else %>
+      <div class="movie-poster movie-poster-fallback">
+        <span><%= movie.title %></span>
+      </div>
+    <% end %>
+
+    <div class="movie-card-overlay">
+      <span class="movie-chip"><%= movie.genre.humanize %></span>
+      <div class="movie-card-copy">
+        <h3><%= movie.title %></h3>
+        <p><%= movie.release_year %> • <%= movie.director %></p>
+      </div>
     </div>
-    <span class="movie-chip"><%= movie.genre.humanize %></span>
   </div>
 
   <div class="movie-meta">
     <div class="meta-row">
-      <span class="meta-label">Director</span>
-      <span class="meta-value"><%= movie.director %></span>
-    </div>
-    <div class="meta-row">
-      <span class="meta-label">Release year</span>
-      <span class="meta-value"><%= movie.release_year %></span>
-    </div>
-    <div class="meta-row">
       <span class="meta-label">Rating</span>
       <span class="meta-value rating-badge">Rating <%= movie.rating %>/10</span>
     </div>
+    <% if movie.cast_names.present? %>
+      <div class="meta-row meta-row-stack">
+        <span class="meta-label">Top cast</span>
+        <span class="meta-value cast-preview"><%= movie.cast_names %></span>
+      </div>
+    <% end %>
   </div>
 
   <div class="actions">
+    <%= link_to "Details", movie_path(movie), class: "btn btn-secondary" %>
     <button onclick="editMovie(<%= movie.id %>)" class="btn btn-warning">Edit</button>
     <button onclick="deleteMovie(<%= movie.id %>)" class="btn btn-danger">Delete</button>
   </div>

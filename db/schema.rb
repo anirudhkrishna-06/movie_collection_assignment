@@ -10,22 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_29_134432) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_30_140500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "movies", force: :cascade do |t|
+    t.text "cast_names"
     t.datetime "created_at", null: false
     t.string "director", null: false
     t.string "genre", null: false
+    t.string "poster_url"
     t.float "rating", null: false
     t.integer "release_year", null: false
     t.string "title", null: false
+    t.integer "tmdb_id"
     t.datetime "updated_at", null: false
     t.index ["director"], name: "index_movies_on_director"
     t.index ["genre"], name: "index_movies_on_genre"
     t.index ["release_year"], name: "index_movies_on_release_year"
     t.index ["title"], name: "index_movies_on_title"
+    t.index ["tmdb_id"], name: "index_movies_on_tmdb_id"
   end
 
   create_table "users", force: :cascade do |t|
